@@ -10,6 +10,9 @@ def test_get_airport_id(public_client):
     airport_id = AIRPORT_DATA["valid_airport"]
 
     response = public_client.get_airport(airport_id)
+    print("\n[POSITIVE TEST - GET AIRPORT DETAIL]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 200
 
@@ -26,5 +29,8 @@ def test_get_airport_invalid_id(public_client):
     airport_id = AIRPORT_DATA["invalid_airport"]
 
     response = public_client.get_airport(airport_id)
+    print("\n[NEGATIVE TEST - GET AIRPORT WITH INVALID ID]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 404

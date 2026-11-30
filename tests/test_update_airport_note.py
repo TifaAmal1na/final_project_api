@@ -15,6 +15,9 @@ def test_update_airport_note(api_client, created_favorite):
         created_favorite,
         payload
     )
+    print("\n[POSITIVE TEST - UPDATE FAVORITE NOTE]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 200
 
@@ -34,6 +37,9 @@ def test_update_airport_note_invalid_id(api_client):
         "999999999",
         {"note": "Updated note"}
     )
+    print("\n[NEGATIVE TEST - UPDATE FAVORITE WITH INVALID ID]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 404
 
@@ -49,5 +55,8 @@ def test_update_airport_note_unauthorized(
         created_favorite,
         {"note": "Unauthorized update"}
     )
+    print("\n[NEGATIVE TEST - UPDATE FAVORITE WITHOUT TOKEN]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 401

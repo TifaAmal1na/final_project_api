@@ -14,7 +14,8 @@ def test_airport_distance_success(public_client):
     }
 
     response = public_client.calculate_distance(payload)
-
+    
+    print("\n[POSITIVE TEST - CALCULATE AIRPORT DISTANCE]")
     print("\nStatus Code:", response.status_code)
     print("Response Body:", response.text)
 
@@ -34,7 +35,8 @@ def test_airport_distance_success(public_client):
 def test_airport_distance_missing_parameter(public_client):
 
     response = public_client.calculate_distance({})
-
+    
+    print("\n[NEGATIVE TEST - MISSING AIRPORT PARAMETERS]")
     print("\nStatus Code:", response.status_code)
     print("Response Body:", response.text)
 

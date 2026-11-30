@@ -6,6 +6,9 @@ import allure
 def test_get_favorite_id(api_client, created_favorite):
 
     response = api_client.get_favorite(created_favorite)
+    print("\n[POSITIVE TEST - GET FAVORITE DETAIL]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 200
 
@@ -19,7 +22,10 @@ def test_get_favorite_id(api_client, created_favorite):
 def test_get_favorite_invalid_id(api_client):
 
     response = api_client.get_favorite("999999999")
-
+    print("\n[NEGATIVE TEST - GET FAVORITE WITH INVALID ID]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
+    
     assert response.status_code == 404
 
 

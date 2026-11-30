@@ -1,3 +1,4 @@
+
 import allure
 
 from data.data import FAVORITE_DATA
@@ -5,6 +6,7 @@ from data.data import FAVORITE_DATA
 
 @allure.feature("Favorite")
 @allure.story("Create Favorite")
+@allure.title("Positive - Create favorite airport")
 def test_create_favorite_airport(api_client):
 
     payload = {
@@ -13,6 +15,16 @@ def test_create_favorite_airport(api_client):
     }
 
     response = api_client.create_favorite(payload)
+
+    print("\n[POSITIVE TEST - CREATE FAVORITE AIRPORT]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
+
+    allure.attach(
+        response.text,
+        name="Success Response",
+        attachment_type=allure.attachment_type.JSON
+    )
 
     assert response.status_code == 201
 
@@ -25,6 +37,7 @@ def test_create_favorite_airport(api_client):
 
 
 @allure.feature("Favorite")
+@allure.story("Create Favorite")
 @allure.title("Negative - Create favorite without airport ID")
 def test_create_favorite_without_airport_id(api_client):
 
@@ -32,10 +45,21 @@ def test_create_favorite_without_airport_id(api_client):
         "note": "Favorite without airport ID"
     })
 
+    print("\n[NEGATIVE TEST - WITHOUT AIRPORT ID]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
+
+    allure.attach(
+        response.text,
+        name="Validation Error Response",
+        attachment_type=allure.attachment_type.JSON
+    )
+
     assert response.status_code == 422
 
 
 @allure.feature("Favorite")
+@allure.story("Create Favorite")
 @allure.title("Negative - Create favorite without token")
 def test_create_favorite_unauthorized(public_client):
 
@@ -43,5 +67,15 @@ def test_create_favorite_unauthorized(public_client):
         "airport_id": "NRT",
         "note": "Unauthorized favorite"
     })
+
+    print("\n[NEGATIVE TEST - WITHOUT TOKEN]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
+
+    allure.attach(
+        response.text,
+        name="Unauthorized Response",
+        attachment_type=allure.attachment_type.JSON
+    )
 
     assert response.status_code == 401

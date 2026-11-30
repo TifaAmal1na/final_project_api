@@ -6,6 +6,9 @@ import allure
 def test_get_airports(public_client):
 
     response = public_client.get_airports()
+    print("\n[POSITIVE TEST - GET ALL AIRPORTS]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 200
 
@@ -22,5 +25,8 @@ def test_get_airports_server_error(public_client):
     response = public_client.get_airports(
         headers={"X-Simulate": "server-error"}
     )
+    print("\n[NEGATIVE TEST - SIMULATE SERVER ERROR]")
+    print("Status Code:", response.status_code)
+    print("Response Body:", response.text)
 
     assert response.status_code == 500
